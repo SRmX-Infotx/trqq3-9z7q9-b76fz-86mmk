@@ -2,14 +2,14 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan anual</title>
-<meta name="version" content="1.2.0+698fe82f">
+<meta name="version" content="1.2.1+fe4b8292">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
 <meta name="theme-color" content="#1d3fbb"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Plan anual">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--gut:clamp(16px,3vw,48px);color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#141a33,#eef0fa);--mut:light-dark(#5a6180,#a5acca);--line:light-dark(#d9dcea,#2e3553);--soft:light-dark(#f0f2fb,#1a1f33);--band:light-dark(#1d3fbb,#1a2f86);--act:light-dark(#1d3fbb,#a9bbff);--onact:light-dark(#fff,#10131f);--hot:#ff5a45}
+:root{--gut:clamp(16px,3vw,48px);color-scheme:light dark;--bg:light-dark(#f1efe8,#10131f);--ink:light-dark(#262b3d,#eef0fa);--mut:light-dark(#50576a,#a5acca);--line:light-dark(#cfccc0,#2e3553);--soft:light-dark(#e5e2d8,#1a1f33);--band:light-dark(#1d3fbb,#1a2f86);--act:light-dark(#1d3fbb,#a9bbff);--onact:light-dark(#fff,#10131f);--hot:#ff5a45}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-modo=light]{color-scheme:light!important}:root[data-modo=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -61,7 +61,7 @@ main{padding-block:20px 120px}
 .days .now{box-shadow:inset 0 0 0 2px var(--hot);font-weight:700}
 .days .sel{outline:3px solid var(--ink);outline-offset:-1px;z-index:1}
 @media(max-width:600px){#filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}#filters>*{flex:none}.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.months .days{gap:1px}.months .days button{min-height:30px;font-size:13px}.months .days .multi span{padding:0 1px}}
-.days small{font-size:13px;line-height:16px;font-weight:600}.days .multi small{background:var(--bg);color:var(--ink);border-radius:4px;padding:0 3px}
+.days small{white-space:nowrap;font-size:13px;line-height:16px;font-weight:600}.days .multi small{background:var(--bg);color:var(--ink);border-radius:4px;padding:0 1px}
 @media(min-width:601px){.months .days button{min-height:44px;align-content:center}}@media(max-width:600px){.months .days small{display:none}}
 .busy{display:grid;margin-top:8px}.busy button{border:0;background:none;padding:5px 0;min-height:44px;display:flex;gap:7px;text-align:start;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.busy .dot{width:12px;height:12px;margin-top:3px}.busy small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
 .big .days button{min-height:84px;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:4px;justify-content:flex-start;text-align:start;overflow:hidden}
@@ -73,7 +73,7 @@ main{padding-block:20px 120px}
 .hg button{min-height:0;padding:0;border:0;border-radius:3px;overflow:hidden;white-space:nowrap}
 .hg .cw{height:32px;overflow:clip;text-align:start;padding-inline:8px;font-size:13px;font-weight:700;background:var(--act);color:var(--onact);margin-bottom:2px}
 .hg .hd1{height:54px;background:var(--soft);font-size:15px;line-height:18px;font-weight:600}.hg .hd1 small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
-.hg .we{background:light-dark(#dfe3f3,#2a3150)}
+.hg .we{background:light-dark(#d6d3c7,#2a3150)}
 .hg .now{box-shadow:inset 0 0 0 2px var(--hot)}.hg .sel{outline:3px solid var(--ink);outline-offset:-1px;z-index:1}
 .hg .hb,.hg .lb2{min-height:36px;margin-top:4px;font-size:14px;line-height:1.25;font-weight:600;text-align:start;padding:6px 7px;overflow:clip;white-space:normal;overflow-wrap:anywhere;hyphens:auto;z-index:1}
 .hg .hb{align-self:start}.hg .hb.s{align-self:stretch;padding:6px 1px;text-align:center;overflow-wrap:normal}.hb span{position:sticky;left:7px;display:inline-block;max-width:min(100%,calc(100vw - 60px))}
@@ -125,7 +125,7 @@ dialog form{display:grid;gap:16px}fieldset{border:0;padding:0;margin:0}legend,.l
 .pick input:checked+.chip{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
 .pick input:focus-visible+.chip{outline:3px solid var(--hot)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.warn{background:light-dark(#ffe9e5,#4a1d17);padding:10px 12px;border-radius:8px}
+.warn{background:light-dark(#f3d9d0,#4a1d17);padding:10px 12px;border-radius:8px}
 .sw{width:44px;height:44px;border-radius:8px}.pick input:checked+.sw{box-shadow:inset 0 0 0 3px var(--bg),0 0 0 3px var(--ink)}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;flex:none}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
@@ -214,7 +214,7 @@ const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-
 const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)},best=c=>con(c,'#10131f')>=con(c,'#ffffff')?'#10131f':'#ffffff';
 const until=(c,to,bg)=>{let o=c;for(let k=0;k<=1&&con(o,bg)<4.6;k+=.05)o=mix(c,to,k);return o};
 function applyLook(p){const l=p||look(),st=document.documentElement.style,m=HEX.test(l.main)?l.main:BASE[0],h=HEX.test(l.hot)?l.hot:BASE[1],V=['--band','--onband','--act','--onact','--hot','--onhot'];
- if(m===BASE[0]&&h===BASE[1])V.forEach(v=>st.removeProperty(v));else{const d=mix(m,'#000000',.25),a=until(m,'#000000','#ffffff'),b=until(m,'#ffffff','#10131f');
+ if(m===BASE[0]&&h===BASE[1])V.forEach(v=>st.removeProperty(v));else{const d=mix(m,'#000000',.25),a=until(m,'#000000','#f1efe8'),b=until(m,'#ffffff','#10131f');
   [`light-dark(${m},${d})`,`light-dark(${best(m)},${best(d)})`,`light-dark(${a},${b})`,`light-dark(${best(a)},${best(b)})`,h,best(h)].forEach((v,i)=>st.setProperty(V[i],v))}
  const g=$('logo'),ok=IMG.test(l.logo||'');g.hidden=!ok;if(ok&&g.src!==l.logo)g.src=l.logo;if(!ok)g.removeAttribute('src');g.classList.toggle('plate',l.plate!==false);
  const t=document.documentElement;ui.modo?t.dataset.modo=ui.modo:delete t.dataset.modo}
@@ -255,7 +255,7 @@ function monthDays(m,big){const y=ui.year,a=N(y,m,1),z=N(y,m+1,0),h=hoy(),L=big|
   if(big)body+=(W.length>4?W.slice(0,3):W).map(w=>`<em style="background:${w.c};color:${on(w.c)}">${esc(w.n==='Todos'?TR('Todos'):w.n.split(' ')[0])}</em>`).join('')+(W.length>4?`<em>+${W.length-3}</em>`:'');
   else if(k===1)st+=`background:${C[0]};color:${on(C[0])}`;
   else if(k)st+=`background:linear-gradient(${C.map((c,i)=>`${c} ${i*100/k}% ${(i+1)*100/k}%`).join(',')})`;
-  if(!big&&W.length){const u=[...new Set(W.map(w=>w.n))];body+=`<small>${esc(u.includes('Todos')?TR('Todos'):u.length>2?ini(u[0])+' +'+(u.length-1):u.map(ini).join(' '))}</small>`}
+  if(!big&&W.length){const u=[...new Set(W.map(w=>w.n))];body+=`<small>${esc(u.includes('Todos')?TR('Todos'):u.length>2?ini(u[0])+'+'+(u.length-1):u.map(ini).join(' '))}</small>`}
   o+=`<button data-d="${d}" style="${st}" class="${wd(d)>4?'we ':''}${!big&&k>1?'multi ':''}${d===h?'now ':''}${s&&d>=s[0]&&d<=s[1]?'sel':''}" aria-label="${fy(d)}${E.length?', '+esc(E.map(e=>who(e)+' '+type(e.type).name).join('; ')):''}">${body}</button>`}
  return`<div class="days">${o}</div>`}
 const cw=n=>{const t=n-wd(n)+3;return Math.floor((t-N(dt(t).getUTCFullYear(),0,1))/7)+1};
