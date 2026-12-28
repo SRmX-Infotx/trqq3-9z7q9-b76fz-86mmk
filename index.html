@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan anual</title>
-<meta name="version" content="1.4.0+3a023985">
+<meta name="version" content="1.4.1+823a9755">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
@@ -146,7 +146,7 @@ dialog form{display:grid;gap:16px}fieldset{border:0;padding:0;margin:0}legend,.l
 <dialog id="dPdf" aria-label="PDF"><form id="fPdf" novalidate></form></dialog>
 <dialog id="dEm" aria-label="Empleado" data-a="Empleado"><form id="fEm" novalidate></form></dialog>
 <dialog id="dCf" role="alertdialog" aria-labelledby="cfT" aria-describedby="cfD" style="width:min(460px,calc(100vw - 20px))"><h2 id="cfT" style="font-size:26px;overflow-wrap:anywhere"></h2><p id="cfD" style="margin:10px 0 18px;overflow-wrap:anywhere"></p><div class="row" style="justify-content:flex-end"><button type="button" id="cfNo"></button><button type="button" class="bad" id="cfYes"></button></div></dialog>
-<dialog id="dRq" aria-labelledby="rqT" style="width:min(480px,calc(100vw - 20px))"><h2 id="rqT" tabindex="-1" style="font-size:26px;outline:0;overflow-wrap:anywhere"></h2><p id="rqD" style="margin:10px 0 18px"></p><div class="row" style="justify-content:flex-end"><button type="button" id="rqN"></button><button type="button" class="pri" id="rqY"></button></div></dialog><dialog id="dId" role="alertdialog" aria-labelledby="idT" style="width:min(480px,calc(100vw - 20px))"><h2 id="idT" style="font-size:26px"></h2><p id="idD" style="margin:10px 0 18px"></p><div class="row" style="justify-content:flex-end"><button type="button" id="idN"></button><button type="button" class="pri" id="idY"></button></div></dialog>
+<dialog id="dRq" aria-labelledby="rqT" style="width:min(480px,calc(100vw - 20px))"><h2 id="rqT" tabindex="-1" style="font-size:26px;outline:0;overflow-wrap:anywhere"></h2><p id="rqD" style="margin:10px 0 18px"></p><div class="row" style="justify-content:flex-end"><button type="button" id="rqN"></button><button type="button" class="pri" id="rqY"></button></div></dialog><dialog id="dId" role="alertdialog" aria-labelledby="idT" style="width:min(480px,calc(100vw - 20px))"><h2 id="idT" style="font-size:26px"></h2><p id="idD" style="margin:10px 0 14px"></p><div aria-hidden="true" style="height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:20px"><div id="idB" style="height:100%;width:100%;border-radius:6px;background:var(--hot);transition:width .25s linear"></div></div><div class="row" style="justify-content:flex-end"><button type="button" id="idN"></button><button type="button" class="pri" id="idY"></button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo" data-t="Deshacer">Deshacer</button></div>
 <script>
 // Almacenamiento local: los datos viven solo en este navegador, nunca en GitHub.
@@ -617,7 +617,7 @@ const mins=()=>SH.read().settings.edicion?.min||15,limit=()=>T.idle??mins()*6000
 const used=()=>Math.max(lastUse,+get('plan-uso')||0);
 function use(){lastUse=Date.now();try{if(lastUse-(+get('plan-uso')||0)>3000)localStorage.setItem('plan-uso',lastUse)}catch{}}
 let warnT;function openWarn(){warnEnd=Date.now()+T.warn;$('idT').textContent=t('¿Sigues editando?');$('idY').textContent=t('Seguir editando');$('idN').textContent=t('Pasar a solo lectura');tick();$('dId').showModal();$('idY').focus();warnT=setInterval(tick,250);title()}
-function tick(){const s=Math.max(0,Math.ceil((warnEnd-Date.now())/1000));$('idD').textContent=t('No has usado la app en un rato. Pasará a solo lectura en')+' '+s+' s.'+(window.planDraft?.()?' '+t('El formulario abierto no se guardará solo.'):'');
+function tick(){const s=Math.max(0,Math.ceil((warnEnd-Date.now())/1000));$('idB').style.width=Math.max(0,Math.min(100,(warnEnd-Date.now())*100/T.warn))+'%';$('idD').textContent=t('No has usado la app en un rato. Pasará a solo lectura en')+' '+s+' s.'+(window.planDraft?.()?' '+t('El formulario abierto no se guardará solo.'):'');
  // otra ventana de este mismo PC sigue en uso
  if(used()>warnEnd-T.warn)return closeWarn();if(!s){closeWarn();leave()}}
 function closeWarn(){warnEnd=0;clearInterval(warnT);if($('dId').open)$('dId').close();title()}
