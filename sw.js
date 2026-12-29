@@ -1,7 +1,7 @@
 // Copia la app en el dispositivo para que abra sin internet.
 // Una versión nueva se descarga entera y espera: se activa con el botón "Actualizar"
 // o cuando se cierran todas las ventanas de la app.
-const VERSION='2.4.0+acbf8cc0',CACHE='planv-'+VERSION,FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const VERSION='2.5.0+b6034874',CACHE='planv-'+VERSION,FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const old=await caches.keys(),c=await caches.open(CACHE);
  try{
